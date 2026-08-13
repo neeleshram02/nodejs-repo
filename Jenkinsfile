@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "neeleshram/node-js-repo"
+        IMAGE_NAME = "neeleshram/nodejs-todo"
         IMAGE_TAG = "latest"
     }
 
