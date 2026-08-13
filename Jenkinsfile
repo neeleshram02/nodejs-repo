@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "neeleshram/nodejs-todo"
+        IMAGE_NAME = "neeleshram/node-js-repo"
         IMAGE_TAG = "latest"
     }
 
@@ -12,6 +12,12 @@ pipeline {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/neeleshram02/nodejs-repo.git'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                sh 'npm install'
             }
         }
 
@@ -34,6 +40,21 @@ pipeline {
                     docker push ${IMAGE_NAME}:${IMAGE_TAG}
                     """
                 }
+            }
+        }
+
+        stage('Deploy to Kubernetes') {
+            steps {
+                sh 'kubectl apply -f deployment.yml'
+                sh 'kubectl apply -f service.yml'
+            }
+        }
+
+        stage('Verify Deployment') {
+            steps {
+                sh 'kubectl get deployments'
+                sh 'kubectl get pods'
+                sh 'kubectl get services'
             }
         }
     }
